@@ -1,0 +1,6 @@
+name,link,login,password,notes,is_own
+"Сайт 1","https://site1.ru","admin1","password1",,false
+"Сайт 2","https://site2.ru","admin2","password2","Дополнительное описание сайта 2",false
+"Сайт 3","https://site3.ru","admin3","password3",,true
+"Сайт 4","https://site4.ru","admin4","password4","Дополнительное описание сайта 4",true
+"Сайт 5","https://site5.ru",null,null,,false

@@ -1,0 +1,48 @@
+databaseChangeLog:
+  - changeSet:
+      id: create-site-table
+      author: giv13
+      changes:
+        - createTable:
+            tableName: site
+            columns:
+              - column:
+                  name: id
+                  type: integer
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: link
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: login
+                  type: varchar(25)
+              - column:
+                  name: password
+                  type: varchar(25)
+              - column:
+                  name: notes
+                  type: text
+              - column:
+                  name: is_own
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+        - loadData:
+            tableName: site
+            file: db/changelog/data/site.csv
+            usePreparedStatements: true
+      rollback:
+        - dropTable:
+            tableName: site

@@ -22,3 +22,6 @@ spring:
   liquibase:
     change-log: db/changelog/changelog-root.yaml
     enabled: true
+
+  thymeleaf:
+    cache: false

@@ -1,9 +1,11 @@
 package ru.giv13.infocrm.site;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import org.hibernate.annotations.ColumnDefault;
 
 @Entity
+@Data
 public class Site {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

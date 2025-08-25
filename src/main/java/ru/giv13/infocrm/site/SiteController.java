@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class SiteController {
     private final SiteService siteService;
 
-    @GetMapping
+    @GetMapping({"", "domains"})
     public String getAll(Model model) {
         model.addAttribute("title", "Сайты");
         model.addAttribute("sites", siteService.getAll());

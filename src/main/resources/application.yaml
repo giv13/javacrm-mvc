@@ -1,6 +1,7 @@
 spring:
   application:
-    name: infocrm
+    name: ${APP_NAME:infoCRM}
+    url: ${APP_URL:http://localhost:8080/}
     version: 1.0.0
 
   config:
@@ -22,6 +23,3 @@ spring:
   liquibase:
     change-log: db/changelog/changelog-root.yaml
     enabled: true
-
-  thymeleaf:
-    cache: false

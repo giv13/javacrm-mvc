@@ -42,7 +42,6 @@ databaseChangeLog:
         - loadData:
             tableName: site
             file: db/changelog/data/site.csv
-            usePreparedStatements: true
       rollback:
         - dropTable:
             tableName: site

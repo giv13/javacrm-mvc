@@ -1,3 +1,6 @@
+<#import "util/csrf.ftlh" as csrf>
+<#import "util/auth.ftlh" as auth>
+
 <!-- Main Header -->
 <header class="main-header">
 
@@ -23,24 +26,27 @@
                     <!-- Menu Toggle Button -->
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
                         <!-- The user image in the navbar-->
-                        <img src="img/user2-160x160.jpg" class="user-image" alt="User Image">
+                        <@auth.avatar class="user-image"/>
                         <!-- hidden-xs hides the username on small devices so only the image appears. -->
-                        <span class="hidden-xs">Alexander Pierce</span>
+                        <span class="hidden-xs"><@auth.name/></span>
                     </a>
                     <ul class="dropdown-menu">
                         <!-- The user image in the menu -->
                         <li class="user-header">
-                            <img src="img/user2-160x160.jpg" class="img-circle" alt="User Image">
+                            <@auth.avatar/>
 
                             <p>
-                                Alexander Pierce
-                                <small>Web Developer</small>
+                                <@auth.name/>
+                                <small><@auth.post/></small>
                             </p>
                         </li>
                         <!-- Menu Footer-->
                         <li class="user-footer">
                             <div class="pull-right">
-                                <a href="#" class="btn btn-default btn-flat">Выйти</a>
+                                <form action="auth/logout" method="post">
+                                    <@csrf.token/>
+                                    <button type="submit" class="btn btn-default btn-flat">Выйти</button>
+                                </form>
                             </div>
                         </li>
                     </ul>

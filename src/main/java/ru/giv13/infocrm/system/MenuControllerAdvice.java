@@ -2,7 +2,6 @@ package ru.giv13.infocrm.system;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.Getter;
-import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
@@ -20,10 +19,10 @@ public class MenuControllerAdvice {
         menu.add(new MenuItem("Пункт меню", "/test"));
     }
 
-    @ModelAttribute
-    public void getMenu(Model model, HttpServletRequest request) {
+    @ModelAttribute("menu")
+    public List<MenuItem> getMenu(HttpServletRequest request) {
         setActive(request.getRequestURI().split("/"));
-        model.addAttribute("menu", menu);
+        return menu;
     }
 
     private void setActive(String[] uri) {

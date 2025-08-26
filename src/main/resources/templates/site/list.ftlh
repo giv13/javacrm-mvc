@@ -74,38 +74,38 @@
         });
     </script>
 ">
-<div class="box">
-    <div class="box-header with-border">
-        <a class="btn btn-success" data-toggle="modal" data-target="#store">Добавить сайт</a>
+    <div class="box">
+        <div class="box-header with-border">
+            <a class="btn btn-success" data-toggle="modal" data-target="#store">Добавить сайт</a>
+        </div>
+        <div class="box-body">
+            <table id="sites-active" class="table table-bordered table-striped data-table" data-table-col="1" data-table-dir="asc">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Наименование</th>
+                    <th>Логин</th>
+                    <th>Пароль</th>
+                    <th data-selectable="true">Наш</th>
+                    <th class="table-control">Упр.</th>
+                </tr>
+                </thead>
+                <tbody>
+                    <#list sites as row>
+                        <@site.row row></@site.row>
+                    </#list>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <th>ID</th>
+                    <th>Наименование</th>
+                    <th>Логин</th>
+                    <th>Пароль</th>
+                    <th>Наш</th>
+                    <th>Упр.</th>
+                </tr>
+                </tfoot>
+            </table>
+        </div>
     </div>
-    <div class="box-body">
-        <table id="sites-active" class="table table-bordered table-striped data-table" data-table-col="1" data-table-dir="asc">
-            <thead>
-            <tr>
-                <th>ID</th>
-                <th>Наименование</th>
-                <th>Логин</th>
-                <th>Пароль</th>
-                <th data-selectable="true">Наш</th>
-                <th class="table-control">Упр.</th>
-            </tr>
-            </thead>
-            <tbody>
-                <#list sites as row>
-                    <@site.row row></@site.row>
-                </#list>
-            </tbody>
-            <tfoot>
-            <tr>
-                <th>ID</th>
-                <th>Наименование</th>
-                <th>Логин</th>
-                <th>Пароль</th>
-                <th>Наш</th>
-                <th>Упр.</th>
-            </tr>
-            </tfoot>
-        </table>
-    </div>
-</div>
 </@page.content>

@@ -23,3 +23,9 @@ spring:
   liquibase:
     change-log: db/changelog/changelog-root.yaml
     enabled: true
+
+server:
+  servlet:
+    session:
+      cookie:
+        name: infocrm_session

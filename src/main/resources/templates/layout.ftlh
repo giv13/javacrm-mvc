@@ -1,4 +1,4 @@
-<#macro body styles scripts class="skin-blue sidebar-mini fixed">
+<#macro body styles="" scripts="" class="skin-blue sidebar-mini fixed">
 <!DOCTYPE html>
 <html lang="${.lang}">
 <head>

@@ -1,5 +1,5 @@
 <#import "../layout.ftlh" as layout>
-<#import "../util/csrf.ftlh" as csrf>
+<#import "../util/form.ftlh" as form>
 
 <@layout.body class="login-page">
     <div class="login-box">
@@ -14,8 +14,13 @@
                     Неверное имя пользователя или пароль
                 </div>
             </#if>
+            <#if RequestParameters.logout??>
+                <div class="alert alert-success">
+                    Вы успешно вышли из системы
+                </div>
+            </#if>
             <form action="/auth/login" method="post">
-                <@csrf.token/>
+                <@form.csrf/>
                 <div class="form-group has-feedback">
                     <input type="email" class="form-control" placeholder="E-mail" name="email">
                     <span class="glyphicon glyphicon-envelope form-control-feedback"></span>

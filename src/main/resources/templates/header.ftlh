@@ -1,5 +1,5 @@
-<#import "util/csrf.ftlh" as csrf>
 <#import "util/auth.ftlh" as auth>
+<#import "util/form.ftlh" as form>
 
 <!-- Main Header -->
 <header class="main-header">
@@ -44,7 +44,7 @@
                         <li class="user-footer">
                             <div class="pull-right">
                                 <form action="auth/logout" method="post">
-                                    <@csrf.token/>
+                                    <@form.csrf/>
                                     <button type="submit" class="btn btn-default btn-flat">Выйти</button>
                                 </form>
                             </div>

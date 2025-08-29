@@ -28,7 +28,7 @@
                     <div class="col-xs-8">
                         <div class="checkbox">
                             <label>
-                                <input type="checkbox"> Запомнить меня
+                                <input type="checkbox" name="${rememberName}"> Запомнить меня
                             </label>
                         </div>
                     </div>

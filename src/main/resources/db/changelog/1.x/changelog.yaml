@@ -3,3 +3,5 @@ databaseChangeLog:
       file: db/changelog/1.x/create-site-table.yaml
   - include:
       file: db/changelog/1.x/create-user-table.yaml
+  - include:
+      file: db/changelog/1.x/create-user-remember-table.yaml

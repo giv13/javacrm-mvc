@@ -24,6 +24,10 @@ spring:
     change-log: db/changelog/changelog-root.yaml
     enabled: true
 
+remember:
+  name: remember_me
+  validity: 1209600
+
 server:
   servlet:
     session:

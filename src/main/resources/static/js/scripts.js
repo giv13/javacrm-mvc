@@ -535,8 +535,8 @@ $(document).ready(function() {
                         if (key == 0) name += value;
                         else if (!$.isNumeric(value)) name += '[' + value + ']';
                     });
-                    form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.form-group').addClass('has-error').append($('<span class="help-block">' + value + '</span>'));
-                    form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.input-group').addClass('has-error').attr('title', value);
+                    form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.form-group').addClass('has-error').append($('<span class="help-block">' + value.join("<br>") + '</span>'));
+                    form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.input-group').addClass('has-error').attr('title', value.join("<br>"));
                 });
             }
         }, 'json');

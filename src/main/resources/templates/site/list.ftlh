@@ -1,5 +1,6 @@
 <#import "../page.ftlh" as page>
 <#import "site.ftlh" as site>
+<#import "../util/form.ftlh" as form>
 
 <@page.content styles="
     <!-- daterange picker -->
@@ -27,10 +28,10 @@
     <script src=\"js/select2/select2.full.min.js\"></script>
     <script src=\"js/select2/i18n/ru.js\"></script>
     <!-- CK Editor -->
-    <script src=\"js/ckeditor.js\"></script>
+    <script src=\"js/ckeditor/ckeditor.js\"></script>
     <script>
         $(document).ready(function() {
-            $.each(['store-notes', 'update-notes'], function(i, val) {
+            $.each(['create-notes', 'update-notes'], function(i, val) {
                 if ($('#' + val).length) CKEDITOR.replace(val);
             });
             for (var i in CKEDITOR.instances) {
@@ -76,7 +77,7 @@
 ">
     <div class="box">
         <div class="box-header with-border">
-            <a class="btn btn-success" data-toggle="modal" data-target="#store">Добавить сайт</a>
+            <a class="btn btn-success" data-toggle="modal" data-target="#create">Добавить сайт</a>
         </div>
         <div class="box-body">
             <table id="sites-active" class="table table-bordered table-striped data-table" data-table-col="1" data-table-dir="asc">
@@ -108,4 +109,24 @@
             </table>
         </div>
     </div>
+
+    <@form.create title="Добавление сайта" action="/sites/create">
+        <div class="row">
+            <div class="col-xs-12 col-sm-6">
+                <@form.input path="siteCreate.name" label="Наименование"/>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <@form.input path="siteCreate.link" label="Ссылка в админ-панель"/>
+            </div>
+            <div class="col-xs-12"></div>
+            <div class="col-xs-12 col-sm-6">
+                <@form.input path="siteCreate.login" label="Логин"/>
+            </div>
+            <div class="col-xs-12 col-sm-6">
+                <@form.input path="siteCreate.password" label="Пароль"/>
+            </div>
+        </div>
+        <@form.textarea path="siteCreate.notes" label="Записи по сайту"/>
+        <@form.radio path="siteCreate.isOwn" label="Наш" inputs={ "false": "Нет", "true": "Да" }/>
+    </@form.create>
 </@page.content>

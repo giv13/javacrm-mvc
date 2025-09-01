@@ -50,4 +50,17 @@ public class SiteController {
 
         return ResponseEntity.ok(response);
     }
+
+    @ResponseBody
+    @DeleteMapping("{id}")
+    public ResponseEntity<Response> delete(@PathVariable("id") Integer id) {
+        Site site = siteService.delete(id);
+
+        Response response = new Response(
+                new Noty(Noty.NotyType.ERROR, "Сайт " + site.getName() + " удален"),
+                new Ajax(Ajax.AjaxType.DELETE, "#sites tbody [data-id=" + site.getId() + "]")
+        );
+
+        return ResponseEntity.ok(response);
+    }
 }

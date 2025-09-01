@@ -27,4 +27,10 @@ public class SiteService {
         mapper.map(siteRequestDto, site);
         return siteRepository.save(site);
     }
+
+    public Site delete(Integer id) {
+        Site site = siteRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException(id, "Site"));
+        siteRepository.deleteById(site.getId());
+        return site;
+    }
 }

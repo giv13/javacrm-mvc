@@ -41,9 +41,16 @@
     </@modal>
 </#macro>
 
-<#macro cud title="записи" formAction="/">
+<#macro modals title="записи" formAction="/">
     <@create title="Добавление " + title formAction=formAction><#nested></@create>
     <@update title="Обновление " + title><#nested></@update>
+</#macro>
+
+<#macro delete>
+    <form method="post" action="/" id="delete" class="ajax">
+        <input type="hidden" name="_method" value="DELETE">
+        <@csrf/>
+    </form>
 </#macro>
 
 <#macro input name prefix=modalId ! "" type="text" label="" placeholder="">

@@ -10,6 +10,12 @@ public class Ajax {
     private final String parent;
     private final String entry;
 
+    public Ajax(AjaxType type, String parent) {
+        this.type = type;
+        this.parent = parent;
+        this.entry = null;
+    }
+
     public String getType() {
         return type.getName();
     }

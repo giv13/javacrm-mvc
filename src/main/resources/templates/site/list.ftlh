@@ -110,7 +110,7 @@
         </div>
     </div>
 
-    <@form.cud title="сайта" formAction="sites/create">
+    <@form.modals title="сайта" formAction="sites/create">
         <div class="row">
             <div class="col-xs-12 col-sm-6">
                 <@form.input name="name" label="Наименование"/>
@@ -128,5 +128,7 @@
         </div>
         <@form.textarea name="notes" label="Записи по сайту"/>
         <@form.radio name="own" label="Наш" inputs={ "false": "Нет", "true": "Да" }/>
-    </@form.cud>
+    </@form.modals>
+
+    <@form.delete/>
 </@page.content>

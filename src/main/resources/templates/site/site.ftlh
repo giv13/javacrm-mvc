@@ -10,7 +10,7 @@
     <td><nobr>
         <a href="#" title="Редактировать сайт" data-toggle="modal" data-target="#update" data-action="sites/${site.getId()}" data-record="${site.toJson()}"><i class="fa fa-pencil text-light-blue"></i></a>
         &nbsp;
-        <a href="#" title="Удалить/восстановить сайт" class="are-you-sure" data-action="#"><i class="fa fa-trash-o text-red"></i></a>
+        <a href="#" title="Удалить сайт" class="are-you-sure" data-action="sites/${site.getId()}"><i class="fa fa-trash-o text-red"></i></a>
     </nobr></td>
 </tr>
 </#macro>

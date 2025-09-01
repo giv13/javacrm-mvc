@@ -374,7 +374,7 @@ $(document).ready(function() {
     $(document).on('click', 'a.are-you-sure', function(e) {
         e.preventDefault();
         var a = $(this),
-            target = a.data('target') ? a.data('target') : '#destroy',
+            target = a.data('target') ? a.data('target') : '#delete',
             n = new Noty({
                 killer: true,
                 timeout: false,
@@ -481,7 +481,7 @@ $(document).ready(function() {
                         });
                         entry.parents('table').DataTable().row(entry).invalidate().draw(false);
                     }
-                    else if (data.ajax.type == 'destroy') {
+                    else if (data.ajax.type == 'delete') {
                         var entry = $(data.ajax.parent);
                         entry.remove();
                         entry.parents('table').DataTable().row(entry).remove().draw(false);

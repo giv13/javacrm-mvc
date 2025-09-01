@@ -466,7 +466,7 @@ $(document).ready(function() {
                 }
 
                 if (data.ajax) {
-                    if (data.ajax.type == 'store') {
+                    if (data.ajax.type == 'create') {
                         var entry  = $(data.ajax.entry),
                             parent = $(data.ajax.parent);
                         parent.prepend(entry);

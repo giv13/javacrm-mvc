@@ -80,7 +80,7 @@
             <a class="btn btn-success" data-toggle="modal" data-target="#create">Добавить сайт</a>
         </div>
         <div class="box-body">
-            <table id="sites-active" class="table table-bordered table-striped data-table" data-table-col="1" data-table-dir="asc">
+            <table id="sites" class="table table-bordered table-striped data-table" data-table-col="1" data-table-dir="asc">
                 <thead>
                 <tr>
                     <th>ID</th>
@@ -127,6 +127,6 @@
             </div>
         </div>
         <@form.textarea path="siteCreate.notes" label="Записи по сайту"/>
-        <@form.radio path="siteCreate.isOwn" label="Наш" inputs={ "false": "Нет", "true": "Да" }/>
+        <@form.radio path="siteCreate.own" label="Наш" inputs={ "false": "Нет", "true": "Да" }/>
     </@form.create>
 </@page.content>

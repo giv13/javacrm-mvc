@@ -1,5 +1,6 @@
 package ru.giv13.infocrm.system;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -8,7 +9,7 @@ import org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer;
 import java.util.Map;
 
 @Configuration
-public class FreeMarkerConfig {
+public class AppConfig {
     @Value("${spring.application.name}")
     private String appName;
 
@@ -21,5 +22,10 @@ public class FreeMarkerConfig {
         configurer.setTemplateLoaderPath("classpath:/templates/");
         configurer.setFreemarkerVariables(Map.of("appName", appName, "appUrl", appUrl));
         return configurer;
+    }
+
+    @Bean
+    public ModelMapper modelMapper() {
+        return new ModelMapper();
     }
 }

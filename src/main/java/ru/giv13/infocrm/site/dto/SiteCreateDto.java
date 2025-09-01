@@ -31,12 +31,4 @@ public class SiteCreateDto {
 
     @NotNull
     private boolean isOwn;
-
-    public boolean getIsOwn() {
-        return isOwn;
-    }
-
-    public void setIsOwn(boolean isOwn) {
-        this.isOwn = isOwn;
-    }
 }

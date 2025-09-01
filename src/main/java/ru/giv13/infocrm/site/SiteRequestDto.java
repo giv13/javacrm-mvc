@@ -1,16 +1,15 @@
-package ru.giv13.infocrm.site.dto;
+package ru.giv13.infocrm.site;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
-import ru.giv13.infocrm.site.SiteRepository;
 import ru.giv13.infocrm.system.Unique;
 
 @Getter
 @Setter
-public class SiteCreateDto {
+public class SiteRequestDto {
     @NotBlank
     @Size(max=50)
     @Unique(repository=SiteRepository.class, field="name")

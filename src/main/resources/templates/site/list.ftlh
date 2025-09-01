@@ -110,23 +110,23 @@
         </div>
     </div>
 
-    <@form.create title="Добавление сайта" action="/sites/create">
+    <@form.cud title="сайта" formAction="sites/create">
         <div class="row">
             <div class="col-xs-12 col-sm-6">
-                <@form.input path="siteCreate.name" label="Наименование"/>
+                <@form.input name="name" label="Наименование"/>
             </div>
             <div class="col-xs-12 col-sm-6">
-                <@form.input path="siteCreate.link" label="Ссылка в админ-панель"/>
+                <@form.input name="link" label="Ссылка в админ-панель"/>
             </div>
             <div class="col-xs-12"></div>
             <div class="col-xs-12 col-sm-6">
-                <@form.input path="siteCreate.login" label="Логин"/>
+                <@form.input name="login" label="Логин"/>
             </div>
             <div class="col-xs-12 col-sm-6">
-                <@form.input path="siteCreate.password" label="Пароль"/>
+                <@form.input name="password" label="Пароль"/>
             </div>
         </div>
-        <@form.textarea path="siteCreate.notes" label="Записи по сайту"/>
-        <@form.radio path="siteCreate.own" label="Наш" inputs={ "false": "Нет", "true": "Да" }/>
-    </@form.create>
+        <@form.textarea name="notes" label="Записи по сайту"/>
+        <@form.radio name="own" label="Наш" inputs={ "false": "Нет", "true": "Да" }/>
+    </@form.cud>
 </@page.content>

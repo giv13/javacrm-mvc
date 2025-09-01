@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import ru.giv13.infocrm.response.Ajax;
 import ru.giv13.infocrm.response.Noty;
 import ru.giv13.infocrm.response.Response;
-import ru.giv13.infocrm.site.dto.SiteCreateDto;
 import ru.giv13.infocrm.system.ViewRenderer;
 
 @Controller
@@ -23,18 +22,30 @@ public class SiteController {
     public String getAll(Model model) {
         model.addAttribute("title", "Сайты");
         model.addAttribute("sites", siteService.getAll());
-        model.addAttribute("siteCreate", new SiteCreateDto());
         return "site/list";
     }
 
-    @PostMapping("create")
     @ResponseBody
-    public ResponseEntity<Response> create(@Valid @ModelAttribute SiteCreateDto siteCreate) {
-        Site site = siteService.create(siteCreate);
+    @PostMapping("create")
+    public ResponseEntity<Response> create(@Valid @ModelAttribute SiteRequestDto siteRequestDto) {
+        Site site = siteService.create(siteRequestDto);
 
         Response response = new Response(
                 new Noty(Noty.NotyType.SUCCESS, "Сайт " + site.getName() + " добавлен"),
                 new Ajax(Ajax.AjaxType.CREATE, "#sites tbody", viewRenderer.renderMacro("site/site", site))
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    @ResponseBody
+    @PutMapping("{id}")
+    public ResponseEntity<Response> update(@PathVariable("id") Integer id, @Valid @ModelAttribute SiteRequestDto siteRequestDto) {
+        Site site = siteService.update(id, siteRequestDto);
+
+        Response response = new Response(
+                new Noty(Noty.NotyType.INFO, "Сайт " + site.getName() + " обновлен"),
+                new Ajax(Ajax.AjaxType.UPDATE, "#sites tbody [data-id=" + site.getId() + "]", viewRenderer.renderMacro("site/site", site))
         );
 
         return ResponseEntity.ok(response);

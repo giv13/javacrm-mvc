@@ -1,9 +1,9 @@
 package ru.giv13.infocrm.site;
 
 import lombok.RequiredArgsConstructor;
+import org.hibernate.ObjectNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
-import ru.giv13.infocrm.site.dto.SiteCreateDto;
 
 import java.util.List;
 
@@ -17,8 +17,14 @@ public class SiteService {
         return siteRepository.findAll();
     }
 
-    public Site create(SiteCreateDto siteCreate) {
-        Site site = mapper.map(siteCreate, Site.class);
+    public Site create(SiteRequestDto siteRequestDto) {
+        Site site = mapper.map(siteRequestDto, Site.class);
+        return siteRepository.save(site);
+    }
+
+    public Site update(Integer id, SiteRequestDto siteRequestDto) {
+        Site site = siteRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException(id, "Site"));
+        mapper.map(siteRequestDto, site);
         return siteRepository.save(site);
     }
 }

@@ -27,6 +27,11 @@ spring:
   messages:
     basename: properties.validation
 
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
+
 remember:
   name: remember_me
   validity: 1209600

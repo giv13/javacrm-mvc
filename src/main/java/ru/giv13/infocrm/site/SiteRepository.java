@@ -5,7 +5,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface SiteRepository extends JpaRepository<Site, Integer> {
-    boolean existsByName(String name);
+    boolean existsByNameAndIdNot(String name, Integer id);
 
-    boolean existsByLink(String link);
+    boolean existsByLinkAndIdNot(String link, Integer id);
 }

@@ -1,14 +1,17 @@
 package ru.giv13.infocrm.site;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.hibernate.annotations.ColumnDefault;
+import ru.giv13.infocrm.system.JsonConvertible;
 
 @Entity
 @Data
-public class Site {
+public class Site implements JsonConvertible {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @JsonIgnore
     private Integer id;
 
     @Column(length = 50, nullable = false, unique = true)

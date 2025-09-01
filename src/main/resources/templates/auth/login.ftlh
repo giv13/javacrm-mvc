@@ -19,7 +19,7 @@
                     Вы успешно вышли из системы
                 </div>
             </#if>
-            <form action="/auth/login" method="post">
+            <form action="auth/login" method="post">
                 <@form.csrf/>
                 <div class="form-group has-feedback">
                     <input type="email" class="form-control" placeholder="E-mail" name="email">

@@ -10,6 +10,11 @@ import org.springframework.expression.Expression;
 import org.springframework.expression.spel.standard.SpelExpressionParser;
 import org.springframework.expression.spel.support.StandardEvaluationContext;
 import org.springframework.util.StringUtils;
+import org.springframework.web.context.request.RequestAttributes;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.servlet.HandlerMapping;
+
+import java.util.Map;
 
 @RequiredArgsConstructor
 public class UniqueValidator implements ConstraintValidator<Unique, String> {
@@ -20,7 +25,7 @@ public class UniqueValidator implements ConstraintValidator<Unique, String> {
     @Override
     public void initialize(Unique constraintAnnotation) {
         this.repository = applicationContext.getBean(constraintAnnotation.repository());
-        this.spelExpression = "#repository.existsBy" + StringUtils.capitalize(constraintAnnotation.field()) + "(#value)";
+        this.spelExpression = "#repository.existsBy" + StringUtils.capitalize(constraintAnnotation.field()) + "AndIdNot(#value, #id)";
     }
 
     @Override
@@ -32,6 +37,7 @@ public class UniqueValidator implements ConstraintValidator<Unique, String> {
             StandardEvaluationContext spelContext = new StandardEvaluationContext();
             spelContext.setVariable("repository", repository);
             spelContext.setVariable("value", value);
+            spelContext.setVariable("id", getIdFromRequest());
             Expression expression = new SpelExpressionParser().parseExpression(spelExpression);
             Object result = expression.getValue(spelContext);
             if (result instanceof Boolean) {
@@ -44,5 +50,14 @@ public class UniqueValidator implements ConstraintValidator<Unique, String> {
                     .disableDefaultConstraintViolation();
             return false;
         }
+    }
+
+    private String getIdFromRequest() {
+        @SuppressWarnings("unchecked")
+        Map<String, String> pathVariables = (Map<String, String>) RequestContextHolder.currentRequestAttributes().getAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE, RequestAttributes.SCOPE_REQUEST);
+        if (pathVariables != null && pathVariables.containsKey("id")) {
+            return pathVariables.get("id");
+        }
+        return "0";
     }
 }

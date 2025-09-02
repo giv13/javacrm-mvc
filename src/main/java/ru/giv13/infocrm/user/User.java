@@ -42,6 +42,10 @@ public class User implements UserDetails, JsonConvertible {
     @EqualsAndHashCode.Exclude
     private Set<Role> roles;
 
+    public String getName() {
+        return name == null || name.isBlank() ? email : name;
+    }
+
     @Override
     @JsonIgnore
     public String getUsername() {

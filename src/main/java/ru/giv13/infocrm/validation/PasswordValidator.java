@@ -6,8 +6,6 @@ import org.passay.*;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.i18n.LocaleContextHolder;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Properties;
 import java.util.ResourceBundle;
 
@@ -21,7 +19,7 @@ public class PasswordValidator implements ConstraintValidator<Password, String> 
 
     @Override
     public boolean isValid(String password, ConstraintValidatorContext context) {
-        if (password == null) return true;
+        if (password == null || password.isBlank()) return true;
         org.passay.PasswordValidator validator = new org.passay.PasswordValidator(
                 getMessageResolver(),
                 new LengthRule(8, 30),

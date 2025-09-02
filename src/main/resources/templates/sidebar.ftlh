@@ -1,3 +1,5 @@
+<#import "util/auth.ftlh" as auth>
+
 <!-- Left side column. contains the logo and sidebar -->
 <aside class="main-sidebar">
 

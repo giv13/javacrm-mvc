@@ -1,10 +1,10 @@
 package ru.giv13.infocrm.user;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import ru.giv13.infocrm.response.Ajax;
 import ru.giv13.infocrm.response.Noty;
@@ -37,12 +37,38 @@ public class UserController {
 
     @ResponseBody
     @PostMapping("create")
-    public ResponseEntity<Response> create(@Valid @ModelAttribute UserRequestDto userRequestDto) {
+    public ResponseEntity<Response> create(@Validated(UserRequestDto.create.class) @ModelAttribute UserRequestDto userRequestDto) {
         User user = userService.create(userRequestDto);
 
         Response response = new Response(
                 new Noty(Noty.NotyType.SUCCESS, "Пользователь " + user.getName() + " добавлен"),
                 new Ajax(Ajax.AjaxType.CREATE, "#users tbody", viewRenderer.renderMacro("user/user", user))
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    @ResponseBody
+    @PutMapping("{id}")
+    public ResponseEntity<Response> update(@PathVariable("id") Integer id, @Validated(UserRequestDto.update.class) @ModelAttribute UserRequestDto userRequestDto) {
+        User user = userService.update(id, userRequestDto);
+
+        Response response = new Response(
+                new Noty(Noty.NotyType.INFO, "Пользователь " + user.getName() + " обновлен"),
+                new Ajax(Ajax.AjaxType.UPDATE, "#users tbody [data-id=" + user.getId() + "]", viewRenderer.renderMacro("user/user", user))
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    @ResponseBody
+    @DeleteMapping("{id}")
+    public ResponseEntity<Response> delete(@PathVariable("id") Integer id) {
+        User user = userService.delete(id);
+
+        Response response = new Response(
+                new Noty(Noty.NotyType.ERROR, "Пользователь " + user.getName() + " удален"),
+                new Ajax(Ajax.AjaxType.DELETE, "#users tbody [data-id=" + user.getId() + "]")
         );
 
         return ResponseEntity.ok(response);

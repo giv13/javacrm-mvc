@@ -1,7 +1,9 @@
 package ru.giv13.infocrm.user;
 
 import lombok.RequiredArgsConstructor;
+import org.hibernate.ObjectNotFoundException;
 import org.modelmapper.ModelMapper;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -32,9 +34,28 @@ public class UserService implements UserDetailsService {
     }
 
     public User create(UserRequestDto userRequestDto) {
+        userRequestDto.encodePassword(passwordEncoder);
         User user = mapper.map(userRequestDto, User.class);
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setRoles(new HashSet<>(roleRepository.findAllById(userRequestDto.getRoles())));
         return userRepository.save(user);
+    }
+
+    public User update(Integer id, UserRequestDto userRequestDto) {
+        User user = userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException(id, "User"));
+        user.setRoles(null);
+        userRequestDto.encodePassword(passwordEncoder);
+        mapper.map(userRequestDto, user);
+        user.setRoles(new HashSet<>(roleRepository.findAllById(userRequestDto.getRoles())));
+        return userRepository.save(user);
+    }
+
+    public User delete(Integer id) {
+        User user = userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException(id, "User"));
+        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if (principal instanceof User && ((User) principal).getId().equals(user.getId())) {
+            throw new IllegalArgumentException("Вы не можете удалить самого себя");
+        }
+        userRepository.deleteById(user.getId());
+        return user;
     }
 }

@@ -1,4 +1,4 @@
-<#macro name>${auth.getName() ! auth.getEmail()}</#macro>
+<#macro name>${auth.getName()}</#macro>
 
 <#macro post>${auth.getPost()}</#macro>
 

@@ -83,3 +83,16 @@
         </#list>
     </div>
 </#macro>
+
+<#macro checkbox name label inputs>
+    <div class="form-group">
+        <label>${label}</label>
+        <#list inputs as value, label>
+            <div class="checkbox">
+                <label>
+                    <input type="checkbox" name="${name}[]" value="${value}"> ${label}
+                </label>
+            </div>
+        </#list>
+    </div>
+</#macro>

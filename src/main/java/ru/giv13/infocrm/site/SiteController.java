@@ -18,7 +18,7 @@ public class SiteController {
     private final ViewRenderer viewRenderer;
     private final SiteService siteService;
 
-    @GetMapping({"", "domains"})
+    @GetMapping
     public String getAll(Model model) {
         model.addAttribute("title", "Сайты");
         model.addAttribute("sites", siteService.getAll());

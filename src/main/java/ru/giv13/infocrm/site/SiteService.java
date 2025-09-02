@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.hibernate.ObjectNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -13,6 +14,7 @@ public class SiteService {
     private final ModelMapper mapper;
     private final SiteRepository siteRepository;
 
+    @Transactional(readOnly = true)
     public List<Site> getAll() {
         return siteRepository.findAll();
     }

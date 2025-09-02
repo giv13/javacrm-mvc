@@ -13,10 +13,8 @@ public class MenuControllerAdvice {
     private static final List<MenuItem> menu = new ArrayList<>();
 
     static {
-        menu.add(new MenuItem("Сайты", "/sites", "globe", new ArrayList<>(List.of(
-                new MenuItem("Домены", "/sites/domains")
-        ))));
-        menu.add(new MenuItem("Пункт меню", "/test"));
+        menu.add(new MenuItem("Сайты", "/sites", "globe"));
+        menu.add(new MenuItem("Сотрудники", "/users", "sitemap"));
     }
 
     @ModelAttribute("menu")

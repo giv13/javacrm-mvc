@@ -1,4 +1,4 @@
-package ru.giv13.infocrm.system;
+package ru.giv13.infocrm.validation;
 
 import jakarta.validation.Constraint;
 import jakarta.validation.Payload;
@@ -11,7 +11,7 @@ import java.lang.annotation.*;
 @Retention(RetentionPolicy.RUNTIME)
 @Constraint(validatedBy = UniqueValidator.class)
 public @interface Unique {
-    String message() default "{ru.giv13.infocrm.system.Unique.message}";
+    String message() default "{ru.giv13.infocrm.validation.Unique.message}";
     Class<?>[] groups() default {};
     Class<? extends Payload>[] payload() default {};
     Class<? extends JpaRepository<?, ?>> repository();

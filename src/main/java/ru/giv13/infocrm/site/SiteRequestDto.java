@@ -1,33 +1,38 @@
 package ru.giv13.infocrm.site;
 
+import jakarta.validation.GroupSequence;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
-import ru.giv13.infocrm.system.Unique;
+import ru.giv13.infocrm.validation.Unique;
 
 @Getter
 @Setter
+@GroupSequence({ SiteRequestDto.class, SiteRequestDto.FirstGroup.class, SiteRequestDto.SecondGroup.class })
 public class SiteRequestDto {
-    @NotBlank
-    @Size(max=50)
-    @Unique(repository=SiteRepository.class, field="name")
+    public interface FirstGroup {}
+    public interface SecondGroup {}
+
+    @NotBlank(groups = FirstGroup.class)
+    @Size(max=50, groups = FirstGroup.class)
+    @Unique(repository=SiteRepository.class, field="name", groups = SecondGroup.class)
     private String name;
 
-    @NotBlank
-    @Size(max=50)
-    @Unique(repository=SiteRepository.class, field="link")
+    @NotBlank(groups = FirstGroup.class)
+    @Size(max=50, groups = FirstGroup.class)
+    @Unique(repository=SiteRepository.class, field="link", groups = SecondGroup.class)
     private String link;
 
-    @Size(max=25)
+    @Size(max=25, groups = FirstGroup.class)
     private String login;
 
-    @Size(max=25)
+    @Size(max=25, groups = FirstGroup.class)
     private String password;
 
     private String notes;
 
-    @NotNull
+    @NotNull(groups = FirstGroup.class)
     private boolean isOwn;
 }

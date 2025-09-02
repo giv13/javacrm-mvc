@@ -1,4 +1,4 @@
-package ru.giv13.infocrm.system;
+package ru.giv13.infocrm.validation;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
@@ -45,7 +45,7 @@ public class UniqueValidator implements ConstraintValidator<Unique, String> {
             }
             throw new ValidationException();
         } catch (Exception e) {
-            context.buildConstraintViolationWithTemplate("{ru.giv13.infocrm.system.Unique.error}")
+            context.buildConstraintViolationWithTemplate("{ru.giv13.infocrm.validation.Unique.error}")
                     .addConstraintViolation()
                     .disableDefaultConstraintViolation();
             return false;

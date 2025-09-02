@@ -17,4 +17,6 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     @EntityGraph(attributePaths = "roles")
     @NonNull
     List<User> findAll();
+
+    boolean existsByEmailAndIdNot(String email, Integer id);
 }

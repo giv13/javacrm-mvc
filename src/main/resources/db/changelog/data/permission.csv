@@ -1,0 +1,9 @@
+name,display_name
+"USER_READ","Пользователи:чтение"
+"USER_CREATE","Пользователи:создание"
+"USER_UPDATE","Пользователи:обновление"
+"USER_DELETE","Пользователи:удаление"
+"SITE_READ","Сайты:чтение"
+"SITE_CREATE","Сайты:создание"
+"SITE_UPDATE","Сайты:обновление"
+"SITE_DELETE","Сайты:удаление"

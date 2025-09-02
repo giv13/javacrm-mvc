@@ -5,3 +5,5 @@ databaseChangeLog:
       file: db/changelog/1.x/create-user-table.yaml
   - include:
       file: db/changelog/1.x/create-user-remember-table.yaml
+  - include:
+      file: db/changelog/1.x/create-authority-tables.yaml

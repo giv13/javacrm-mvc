@@ -8,7 +8,7 @@ import org.springframework.security.web.authentication.rememberme.PersistentToke
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
 
 public class RememberMeServices extends PersistentTokenBasedRememberMeServices {
-    private PersistentTokenRepository tokenRepository;
+    private final PersistentTokenRepository tokenRepository;
 
     public RememberMeServices(String key, UserDetailsService userDetailsService, PersistentTokenRepository tokenRepository) {
         super(key, userDetailsService, tokenRepository);

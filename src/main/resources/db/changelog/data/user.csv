@@ -1,3 +1,4 @@
 name,post,avatar,email,password
-"Пользователь 1","Директор","img/user1-128x128.jpg","user1@mail.ru","$2a$10$5tw8qQSMeUW/7vIgdGvBmOKPT5Y.WkAQL.C/z3S0d/T2Kyg2xG1r2"
-"Пользователь 2","Программист","img/user2-128x128.jpg","user2@mail.ru","$2a$10$5tw8qQSMeUW/7vIgdGvBmOKPT5Y.WkAQL.C/z3S0d/T2Kyg2xG1r2"
+"Олег Орлов","Директор","img/user1-128x128.jpg","admin@mail.ru","$2a$10$ddFbRJonv3SWZZh3VsJsLu0rdszfXr7Q0WMSHq0bPUfEIm9U8gf/e"
+"Елена Петрова","Сотрудник","img/user2-128x128.jpg","user1@mail.ru","$2a$10$5tw8qQSMeUW/7vIgdGvBmOKPT5Y.WkAQL.C/z3S0d/T2Kyg2xG1r2"
+"Иван Иванов","Разработчик","img/user3-128x128.jpg","user2@mail.ru","$2a$10$5tw8qQSMeUW/7vIgdGvBmOKPT5Y.WkAQL.C/z3S0d/T2Kyg2xG1r2"

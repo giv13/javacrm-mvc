@@ -1,5 +1,6 @@
 <#import "../page.ftlh" as page>
 <#import "site.ftlh" as site>
+<#import "../util/auth.ftlh" as auth>
 <#import "../util/form.ftlh" as form>
 
 <@page.content styles="
@@ -76,9 +77,11 @@
     </script>
 ">
     <div class="box">
-        <div class="box-header with-border">
-            <a class="btn btn-success" data-toggle="modal" data-target="#create">Добавить сайт</a>
-        </div>
+        <@auth.hasPerm perm="SITE_CREATE">
+            <div class="box-header with-border">
+                <a class="btn btn-success" data-toggle="modal" data-target="#create">Добавить сайт</a>
+            </div>
+        </@auth.hasPerm>
         <div class="box-body">
             <table id="sites" class="table table-bordered table-striped data-table" data-table-col="1" data-table-dir="asc">
                 <thead>
@@ -88,7 +91,9 @@
                     <th>Логин</th>
                     <th>Пароль</th>
                     <th data-selectable="true">Наш</th>
-                    <th class="table-control">Упр.</th>
+                    <@auth.hasPerm perm="SITE_UPDATE|SITE_DELETE">
+                        <th class="table-control">Упр.</th>
+                    </@auth.hasPerm>
                 </tr>
                 </thead>
                 <tbody>
@@ -103,14 +108,16 @@
                     <th>Логин</th>
                     <th>Пароль</th>
                     <th>Наш</th>
-                    <th>Упр.</th>
+                    <@auth.hasPerm perm="SITE_UPDATE|SITE_DELETE">
+                        <th>Упр.</th>
+                    </@auth.hasPerm>
                 </tr>
                 </tfoot>
             </table>
         </div>
     </div>
 
-    <@form.modals title="сайта" formAction="sites/create">
+    <@form.modals perm="SITE" title="сайта" formAction="sites/create">
         <div class="row">
             <div class="col-xs-12 col-sm-6">
                 <@form.input name="name" label="Наименование"/>
@@ -130,5 +137,5 @@
         <@form.radio name="own" label="Наш" inputs={ "false": "Нет", "true": "Да" }/>
     </@form.modals>
 
-    <@form.delete/>
+    <@form.delete perm="SITE_DELETE"/>
 </@page.content>

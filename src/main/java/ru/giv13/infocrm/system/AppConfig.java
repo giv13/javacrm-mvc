@@ -5,7 +5,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer;
+import ru.giv13.infocrm.user.EPermisson;
 
+import java.util.Arrays;
 import java.util.Map;
 
 @Configuration
@@ -20,7 +22,7 @@ public class AppConfig {
     public FreeMarkerConfigurer freeMarkerConfigurer() {
         FreeMarkerConfigurer configurer = new FreeMarkerConfigurer();
         configurer.setTemplateLoaderPath("classpath:/templates/");
-        configurer.setFreemarkerVariables(Map.of("appName", appName, "appUrl", appUrl));
+        configurer.setFreemarkerVariables(Map.of("appName", appName, "appUrl", appUrl, "permissions", Arrays.stream(EPermisson.values()).map(Enum::name).toList()));
         return configurer;
     }
 

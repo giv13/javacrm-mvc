@@ -1,5 +1,6 @@
 <#import "../page.ftlh" as page>
 <#import "user.ftlh" as user>
+<#import "../util/auth.ftlh" as auth>
 <#import "../util/form.ftlh" as form>
 
 <@page.content styles="
@@ -11,9 +12,11 @@
     <script src=\"js/dataTables.bootstrap.min.js\"></script>
 ">
     <div class="box">
-        <div class="box-header with-border">
-            <a class="btn btn-success" data-toggle="modal" data-target="#create">Добавить сотрудника</a>
-        </div>
+        <@auth.hasPerm perm="USER_CREATE">
+            <div class="box-header with-border">
+                <a class="btn btn-success" data-toggle="modal" data-target="#create">Добавить сотрудника</a>
+            </div>
+        </@auth.hasPerm>
         <div class="box-body">
             <table id="users" class="table table-bordered table-striped data-table" data-table-col="1" data-table-dir="asc">
                 <thead>
@@ -23,7 +26,9 @@
                     <th>Должность</th>
                     <th>E-mail</th>
                     <th>Роли</th>
-                    <th class="table-control">Упр.</th>
+                    <@auth.hasPerm perm="USER_UPDATE|USER_DELETE">
+                        <th class="table-control">Упр.</th>
+                    </@auth.hasPerm>
                 </tr>
                 </thead>
                 <tbody>
@@ -38,14 +43,16 @@
                     <th>Должность</th>
                     <th>E-mail</th>
                     <th>Роли</th>
-                    <th>Упр.</th>
+                    <@auth.hasPerm perm="USER_UPDATE|USER_DELETE">
+                        <th>Упр.</th>
+                    </@auth.hasPerm>
                 </tr>
                 </tfoot>
             </table>
         </div>
     </div>
 
-    <@form.modals title="сотрудника" formAction="users/create">
+    <@form.modals perm="USER" title="сотрудника" formAction="users/create">
         <@form.input name="name" label="Имя"/>
         <@form.input name="post" label="Должность"/>
         <@form.input name="email" label="E-mail"/>
@@ -60,5 +67,5 @@
         <@form.checkbox name="roles" label="Роли" inputs=roles/>
     </@form.modals>
 
-    <@form.delete/>
+    <@form.delete perm="USER_DELETE"/>
 </@page.content>

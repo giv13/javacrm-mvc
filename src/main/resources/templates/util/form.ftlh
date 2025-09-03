@@ -1,3 +1,5 @@
+<#import "../util/auth.ftlh" as auth>
+
 <#macro csrf>
     <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 </#macro>
@@ -29,28 +31,34 @@
     </div>
 </#macro>
 
-<#macro create id="create" title="Добавление записи" formMethod="post" formAction="/" okBtnClass="success" okBtnText="Добавить">
-    <@modal id=id title=title formMethod=formMethod formAction=formAction okBtnClass=okBtnClass okBtnText=okBtnText>
-        <#nested>
-    </@modal>
+<#macro create perm id="create" title="Добавление записи" formMethod="post" formAction="/" okBtnClass="success" okBtnText="Добавить">
+    <@auth.hasPerm perm=perm>
+        <@modal id=id title=title formMethod=formMethod formAction=formAction okBtnClass=okBtnClass okBtnText=okBtnText>
+            <#nested>
+        </@modal>
+    </@auth.hasPerm>
 </#macro>
 
-<#macro update id="update" title="Обновление записи" formMethod="put" formAction="/" okBtnClass="primary" okBtnText="Обновить">
-    <@modal id=id title=title formMethod=formMethod formAction=formAction okBtnClass=okBtnClass okBtnText=okBtnText>
-        <#nested>
-    </@modal>
+<#macro update perm id="update" title="Обновление записи" formMethod="put" formAction="/" okBtnClass="primary" okBtnText="Обновить">
+    <@auth.hasPerm perm=perm>
+        <@modal id=id title=title formMethod=formMethod formAction=formAction okBtnClass=okBtnClass okBtnText=okBtnText>
+            <#nested>
+        </@modal>
+    </@auth.hasPerm>
 </#macro>
 
-<#macro modals title="записи" formAction="/">
-    <@create title="Добавление " + title formAction=formAction><#nested></@create>
-    <@update title="Обновление " + title><#nested></@update>
+<#macro modals perm title="записи" formAction="/">
+    <@create perm=perm + "_CREATE" title="Добавление " + title formAction=formAction><#nested></@create>
+    <@update perm=perm + "_UPDATE" title="Обновление " + title><#nested></@update>
 </#macro>
 
-<#macro delete>
-    <form method="post" action="/" id="delete" class="ajax">
-        <input type="hidden" name="_method" value="DELETE">
-        <@csrf/>
-    </form>
+<#macro delete perm>
+    <@auth.hasPerm perm=perm>
+        <form method="post" action="/" id="delete" class="ajax">
+            <input type="hidden" name="_method" value="DELETE">
+            <@csrf/>
+        </form>
+    </@auth.hasPerm>
 </#macro>
 
 <#macro input name prefix=modalId ! "" type="text" label="" placeholder="">

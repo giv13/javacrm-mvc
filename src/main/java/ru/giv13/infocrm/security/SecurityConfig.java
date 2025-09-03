@@ -46,7 +46,7 @@ public class SecurityConfig {
                 .formLogin(form -> form
                         .usernameParameter("email")
                         .loginPage("/auth/login")
-                        .defaultSuccessUrl("/sites")
+                        .defaultSuccessUrl("/")
                 )
                 .logout(logout -> logout
                         .logoutUrl("/auth/logout")

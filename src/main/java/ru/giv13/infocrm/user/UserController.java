@@ -2,6 +2,7 @@ package ru.giv13.infocrm.user;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.annotation.Validated;
@@ -24,6 +25,7 @@ public class UserController {
     private final RoleService roleService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority(T(ru.giv13.infocrm.user.EPermisson).USER_READ)")
     public String getAll(Model model) {
         model.addAttribute("title", "Сотрудники");
         model.addAttribute("users", userService.getAll());
@@ -37,6 +39,7 @@ public class UserController {
 
     @ResponseBody
     @PostMapping("create")
+    @PreAuthorize("hasAuthority(T(ru.giv13.infocrm.user.EPermisson).USER_CREATE)")
     public ResponseEntity<Response> create(@Validated(UserRequestDto.create.class) @ModelAttribute UserRequestDto userRequestDto) {
         User user = userService.create(userRequestDto);
 
@@ -50,6 +53,7 @@ public class UserController {
 
     @ResponseBody
     @PutMapping("{id}")
+    @PreAuthorize("hasAuthority(T(ru.giv13.infocrm.user.EPermisson).USER_UPDATE)")
     public ResponseEntity<Response> update(@PathVariable("id") Integer id, @Validated(UserRequestDto.update.class) @ModelAttribute UserRequestDto userRequestDto) {
         User user = userService.update(id, userRequestDto);
 
@@ -63,6 +67,7 @@ public class UserController {
 
     @ResponseBody
     @DeleteMapping("{id}")
+    @PreAuthorize("hasAuthority(T(ru.giv13.infocrm.user.EPermisson).USER_DELETE)")
     public ResponseEntity<Response> delete(@PathVariable("id") Integer id) {
         User user = userService.delete(id);
 

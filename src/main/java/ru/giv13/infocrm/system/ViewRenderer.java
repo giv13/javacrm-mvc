@@ -2,8 +2,10 @@ package ru.giv13.infocrm.system;
 
 import freemarker.template.Template;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer;
+import ru.giv13.infocrm.user.User;
 
 import java.io.StringReader;
 import java.io.StringWriter;
@@ -26,6 +28,8 @@ public class ViewRenderer {
             callBuilder.append("<@lib.").append(macroName);
 
             Map<String, Object> params = new HashMap<>();
+            User principal = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+            params.put("principal", principal);
             for (int i = 0; i < args.length; i++) {
                 params.put("arg" + i, args[i]);
                 callBuilder.append(" arg").append(i);

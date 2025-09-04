@@ -523,21 +523,30 @@ $(document).ready(function() {
                 }
             },
             error: function (data) {
+                data = data.responseJSON;
                 form.find('.form-group').removeClass('has-error').find('.help-block').remove();
                 form.find('.input-group').removeClass('has-error').removeAttr('title');
                 $('.fa-refresh').removeClass('fa-spin');
                 form.find('[type="submit"]').attr('disabled', false).find('.fa-refresh').remove();
                 $('[form="' + form.attr('id') + '"]').attr('disabled', false).find('.fa-refresh').remove();
-                $.each(data.responseJSON.errors, function(key, value) {
-                    var nameArr = key.split('.'),
-                        name    = '';
-                    $.each(nameArr, function(key, value) {
-                        if (key == 0) name += value;
-                        else if (!$.isNumeric(value)) name += '[' + value + ']';
+                if (data.errors) {
+                    $.each(data.errors, function(key, value) {
+                        var nameArr = key.split('.'),
+                            name    = '';
+                        $.each(nameArr, function(key, value) {
+                            if (key == 0) name += value;
+                            else if (!$.isNumeric(value)) name += '[' + value + ']';
+                        });
+                        form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.form-group').addClass('has-error').append($('<span class="help-block">' + value.join("<br>") + '</span>'));
+                        form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.input-group').addClass('has-error').attr('title', value.join("<br>"));
                     });
-                    form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.form-group').addClass('has-error').append($('<span class="help-block">' + value.join("<br>") + '</span>'));
-                    form.find('[name="' + name + '"], [name="' + name + '[]"]').parents('.input-group').addClass('has-error').attr('title', value.join("<br>"));
-                });
+                }
+                if (data.noty) {
+                    new Noty({
+                        type: data.noty.type,
+                        text: data.noty.text
+                    }).show();
+                }
             }
         }, 'json');
     });

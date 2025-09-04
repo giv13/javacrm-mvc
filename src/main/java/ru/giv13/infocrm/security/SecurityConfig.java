@@ -1,9 +1,11 @@
 package ru.giv13.infocrm.security;
 
+import jakarta.servlet.RequestDispatcher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -57,6 +59,11 @@ public class SecurityConfig {
                 .rememberMe(remember -> remember
                         .rememberMeServices(rememberMeServices)
                 )
+                .exceptionHandling(ex -> ex.accessDeniedHandler((request, response, exception) -> {
+                    response.setStatus(HttpStatus.FORBIDDEN.value());
+                    request.setAttribute(RequestDispatcher.ERROR_STATUS_CODE, HttpStatus.FORBIDDEN.value());
+                    request.getRequestDispatcher("/error").forward(request, response);
+                }))
                 .build();
     }
 

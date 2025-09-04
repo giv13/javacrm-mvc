@@ -51,8 +51,8 @@ public class UserService implements UserDetailsService {
 
     public User delete(Integer id) {
         User user = userRepository.findById(id).orElseThrow(() -> new ObjectNotFoundException(id, "User"));
-        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (((User) principal).getId().equals(user.getId())) {
+        User principal = (User) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        if (principal.getId().equals(user.getId())) {
             throw new IllegalArgumentException("Вы не можете удалить самого себя");
         }
         userRepository.deleteById(user.getId());
